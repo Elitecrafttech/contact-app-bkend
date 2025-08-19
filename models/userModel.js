@@ -1,0 +1,23 @@
+const mongoose = require("mongoose");
+
+const userSchema = mongoose.Schema({
+    username: {
+        type: String,
+        required: [true, "Please add a username"],
+        unique: true
+    },
+    email: {
+        type: String,
+        required: [true, "Please add a email address"],
+        unique: [true, "Email address already taken"],
+    },
+    password: {
+        type: String,
+        required: [true, "Please add a password"],
+        minlength: [8, "Password must be at least 8 characters long"],
+    },
+}, {
+    timestamps: true,
+});
+
+module.exports = mongoose.model("User", userSchema);
